@@ -268,42 +268,42 @@ rule-providers:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/reject.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@9dbf1ab469f9392e87f1eb0e4802e2e747f1ea59/rules/reject.list"
     path: "./ruleset/reject.yaml"
     interval: 86400
   direct:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/direct.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@9dbf1ab469f9392e87f1eb0e4802e2e747f1ea59/rules/direct.list"
     path: "./ruleset/direct.yaml"
     interval: 86400
   proxy:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/proxy.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@9dbf1ab469f9392e87f1eb0e4802e2e747f1ea59/rules/proxy.list"
     path: "./ruleset/proxy.yaml"
     interval: 86400
   lan:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/lan.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@9dbf1ab469f9392e87f1eb0e4802e2e747f1ea59/rules/lan.list"
     path: "./ruleset/lan.yaml"
     interval: 86400
   apple-ai:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/apple-ai.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@9dbf1ab469f9392e87f1eb0e4802e2e747f1ea59/rules/apple-ai.list"
     path: "./ruleset/apple-ai.yaml"
     interval: 86400
   ai-extra:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/ai-extra.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@9dbf1ab469f9392e87f1eb0e4802e2e747f1ea59/rules/ai-extra.list"
     path: "./ruleset/ai-extra.yaml"
     interval: 86400
   localareanetwork:
@@ -523,6 +523,20 @@ rule-providers:
     url: "https://cdn.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Download.list"
     path: "./ruleset/download.yaml"
     interval: 86400
+  geolocation-cn:
+    type: "http"
+    behavior: "classical"
+    format: "text"
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/classical/geolocation-cn.list"
+    path: "./ruleset/geolocation-cn.yaml"
+    interval: 86400
+  geoip-cn:
+    type: "http"
+    behavior: "classical"
+    format: "text"
+    url: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/classical/cn.list"
+    path: "./ruleset/geoip-cn.yaml"
+    interval: 86400
 rules:
   - "RULE-SET,reject,REJECT"
   - "RULE-SET,direct,DIRECT"
@@ -561,5 +575,7 @@ rules:
   - "RULE-SET,chinadomain,🎯 全球直连"
   - "RULE-SET,chinacompanyip,🎯 全球直连"
   - "RULE-SET,download,🎯 全球直连"
+  - "RULE-SET,geolocation-cn,🎯 全球直连"
+  - "RULE-SET,geoip-cn,🎯 全球直连"
   - "GEOIP,CN,🎯 全球直连"
   - "MATCH,🐟 漏网之鱼"
