@@ -26,24 +26,12 @@ DOMAIN-SUFFIX,cp4.cloudflare.com
 DOMAIN-SUFFIX,mask-h2.icloud.com
 DOMAIN-SUFFIX,mask.icloud.com
 
-# Location, iCloud gateway, App Store assets / 定位、iCloud 网关、App Store 资源
+# Location & iCloud gateway (region/eligibility checks) / 定位与 iCloud 网关
 DOMAIN-SUFFIX,gspe1-ssl.ls.apple.com
 DOMAIN-SUFFIX,ls.apple.com
 DOMAIN-SUFFIX,gateway.icloud.com
-DOMAIN-SUFFIX,apps.mzstatic.com
 
-# Apple's own domains, all subdomains — weather (WeatherKit), push (APNs), certificates,
-# asset catalogs, CloudKit. Keeps every request of one Apple ID on the same exit region.
-# 苹果自有域名（含全部子域）：天气（WeatherKit）、推送（APNs）、证书校验、资源目录、CloudKit。
-# 让同一个 Apple ID 的所有请求从同一个地区出口出去。
-DOMAIN-SUFFIX,apple.com
-DOMAIN-SUFFIX,icloud.com
-DOMAIN-SUFFIX,icloud-content.com
-DOMAIN-SUFFIX,apple-cloudkit.com
-DOMAIN-SUFFIX,apple-dns.net
-DOMAIN-SUFFIX,cdn-apple.com
-DOMAIN-SUFFIX,aaplimg.com
-
-# Apple's own IP block (AS714) — push and other connections made by IP, with no hostname
-# 苹果自有 IP 段（AS714）：推送等直接连 IP、没有域名的连接
-IP-CIDR,17.0.0.0/8,no-resolve
+# Note: Broad domains (apple.com, icloud.com, icloud-content.com, cdn-apple.com,
+# aaplimg.com, apple-dns.net, apple-cloudkit.com, mzstatic.com, 17.0.0.0/8) are
+# intentionally omitted here so App Store downloads, OS updates, iCloud Drive/Photos,
+# and push traffic fall through to the 🍎 苹果服务 (DIRECT) group.

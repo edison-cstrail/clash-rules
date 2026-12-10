@@ -2,3 +2,10 @@
 # DOMAIN,intranet.example.com
 # DOMAIN-SUFFIX,example.cn
 # IP-CIDR,203.0.113.0/24,no-resolve
+
+# Apple .apple TLD (e.g. tether.edge.apple, missing from ACL4SSR Apple.list)
+DOMAIN-SUFFIX,apple
+
+# Douyin / ByteDance e-commerce image CDNs (missing from ACL4SSR ChinaDomain.list)
+DOMAIN-SUFFIX,ecombdimg.com
+DOMAIN-SUFFIX,ecombdstatic.com
