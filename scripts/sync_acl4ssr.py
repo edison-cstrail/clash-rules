@@ -29,6 +29,19 @@ PERSONAL_FILES = (
     (AI_GROUP, "apple-ai.list"),
     (AI_GROUP, "ai-extra.list"),
 )
+DIRECT_GROUP = "🎯 全球直连"
+EXTRA_CN_RULESETS = (
+    (
+        DIRECT_GROUP,
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/"
+        "geo/geosite/classical/geolocation-cn.list",
+    ),
+    (
+        DIRECT_GROUP,
+        "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/"
+        "geo/geoip/classical/cn.list",
+    ),
+)
 FLAGS = {"enable_rule_generator", "overwrite_original_rules"}
 ALLOWED_KEYS = FLAGS | {"ruleset", "custom_proxy_group"}
 BUILTINS = {"DIRECT", "REJECT", "REJECT-DROP", "PASS", "COMPATIBLE", "GLOBAL"}
@@ -123,24 +136,43 @@ def validate_config(entries):
 
 def render_config(upstream, revision):
     upstream = upstream.lstrip("\ufeff")
-    validate_config(parse_config(upstream))
+    upstream_entries = parse_config(upstream)
+    validate_config(upstream_entries)
+    upstream_groups = {
+        value.split("`", 1)[0]
+        for key, value in upstream_entries
+        if key == "custom_proxy_group"
+    }
+    cn_target = DIRECT_GROUP if DIRECT_GROUP in upstream_groups else "DIRECT"
+    extra_cn = tuple(f"{cn_target},{url}" for _, url in EXTRA_CN_RULESETS)
+
     lines = [
         "; 自动生成，请在 rules/ 中维护个人规则。",
         f"; 社区来源：{UPSTREAM_URL}",
-        "; 同步完整 ACL4SSR 分类和策略组，个人规则优先。",
+        "; 同步完整 ACL4SSR 分类和策略组，个人规则优先，并叠加 MetaCubeX 中国域名/IP 规则。",
     ]
     inserted = False
+    inserted_cn = False
     for raw in upstream.splitlines():
         line = raw.strip()
         # Also omit commented template examples so they cannot be re-enabled here.
         key = line.lstrip(";# ").partition("=")[0].strip()
         if key.endswith("_rule_base"):
             continue
-        if not inserted and line.partition("=")[0].strip() == "ruleset":
+        raw_key, _, raw_val = line.partition("=")
+        raw_key, raw_val = raw_key.strip(), raw_val.strip()
+        if not inserted and raw_key == "ruleset":
             lines.append("; 个人拦截 → 个人直连 → 个人代理 → 局域网 → Apple AI → 补充 AI → 完整社区分流")
             lines.extend(f"ruleset={rule}" for rule in personal_rulesets(revision))
             lines.append("")
             inserted = True
+        if not inserted_cn and raw_key == "ruleset":
+            _, _, source = raw_val.partition(",")
+            source = source.strip()
+            if source in {"[]GEOIP,CN", "[]FINAL", "[]MATCH"}:
+                lines.append("; 补充最新中国大陆域名（v2fly）与 BGP 中国大陆 IPv4/IPv6（gaoyifan/MetaCubeX）")
+                lines.extend(f"ruleset={rule}" for rule in extra_cn)
+                inserted_cn = True
         lines.append(raw)
     rendered = "\n".join(lines).rstrip() + "\n"
     validate_config(parse_config(rendered))

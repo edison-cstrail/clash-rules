@@ -92,10 +92,21 @@ def parse_group(spec: str) -> dict:
     return group
 
 
+RESERVED_PROVIDERS = {"cn"}
+FORMAT_DIRS = {"classical", "domain", "ipcidr", "text", "mrs"}
+
+
 def provider_name(url: str, used: dict) -> str:
     """Stable, filename-derived rule-provider name with collision suffixes."""
-    stem = Path(urlparse(url).path).stem or "ruleset"
+    path = Path(urlparse(url).path)
+    stem = path.stem or "ruleset"
     base = re.sub(r"[^A-Za-z0-9_-]+", "-", stem).strip("-").lower() or "ruleset"
+    if base in RESERVED_PROVIDERS:
+        for parent in path.parents:
+            part = re.sub(r"[^A-Za-z0-9_-]+", "-", parent.name).strip("-").lower()
+            if part and part not in FORMAT_DIRS:
+                base = f"{part}-{base}"
+                break
     name, suffix = base, 2
     while name in used and used[name] != url:
         name, suffix = f"{base}-{suffix}", suffix + 1

@@ -30,10 +30,13 @@ class RenderTests(unittest.TestCase):
         entries = sync.parse_config(sync.render_config(UPSTREAM, REVISION))
         rules = [value for key, value in entries if key == "ruleset"]
         personal = list(sync.personal_rulesets(REVISION))
+        extra_cn = [f"DIRECT,{url}" for _, url in sync.EXTRA_CN_RULESETS]
         self.assertEqual(rules[:len(personal)], personal)
         self.assertIn(f"/{REVISION}/rules/proxy.list", rules[2])
         self.assertIn(f"💬 Ai平台,{sync.PERSONAL_BASE}/{REVISION}/rules/ai-extra.list", personal)
-        self.assertEqual(entries[len(personal):], sync.parse_config(UPSTREAM))
+        self.assertEqual(rules[-len(extra_cn) - 1:-1], extra_cn)
+        remaining = [e for e in entries[len(personal):] if e not in [("ruleset", r) for r in extra_cn]]
+        self.assertEqual(remaining, sync.parse_config(UPSTREAM))
         self.assertEqual(rules[-1], "Final,[]FINAL")
 
     def test_new_upstream_category_and_group_are_retained(self):
@@ -44,10 +47,21 @@ class RenderTests(unittest.TestCase):
         rendered = sync.render_config(upstream, REVISION)
         self.assertIn("ruleset=New,https://example.com/new.list", rendered)
         self.assertIn("custom_proxy_group=New`select`[]🚀 节点选择", rendered)
-        self.assertEqual(
-            sync.parse_config(rendered)[len(sync.PERSONAL_FILES):],
-            sync.parse_config(upstream),
-        )
+        extra_cn = {("ruleset", f"DIRECT,{url}") for _, url in sync.EXTRA_CN_RULESETS}
+        remaining = [e for e in sync.parse_config(rendered)[len(sync.PERSONAL_FILES):] if e not in extra_cn]
+        self.assertEqual(remaining, sync.parse_config(upstream))
+
+    def test_extra_cn_rules_precede_geoip_cn_and_use_direct_group(self):
+        upstream = UPSTREAM.replace(
+            "ruleset=Final,[]FINAL",
+            "ruleset=🎯 全球直连,[]GEOIP,CN\nruleset=Final,[]FINAL",
+        ) + "custom_proxy_group=🎯 全球直连`select`[]DIRECT\n"
+        entries = sync.parse_config(sync.render_config(upstream, REVISION))
+        rules = [value for key, value in entries if key == "ruleset"]
+        geoip_idx = rules.index("🎯 全球直连,[]GEOIP,CN")
+        expected = [f"🎯 全球直连,{url}" for _, url in sync.EXTRA_CN_RULESETS]
+        self.assertEqual(rules[geoip_idx - len(expected):geoip_idx], expected)
+        self.assertEqual(rules[-1], "Final,[]FINAL")
 
     def test_apple_ai_precedes_broad_community_apple_rules(self):
         apple = "🍎 苹果服务,https://example.com/apple.list"

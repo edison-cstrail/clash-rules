@@ -84,6 +84,17 @@ class ConvertTests(unittest.TestCase):
         )
         self.assertEqual(conv.to_jsdelivr("https://example.com/a.list"), "https://example.com/a.list")
 
+    def test_reserved_cn_provider_name_is_prefixed(self):
+        sample = SAMPLE.replace(
+            "ruleset=🚀 节点选择,[]GEOIP,CN",
+            "ruleset=DIRECT,https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/classical/cn.list\n"
+            "ruleset=🚀 节点选择,[]GEOIP,CN",
+        )
+        document = convert_text(sample)
+        self.assertNotIn("cn", document["rule-providers"])
+        self.assertIn("geoip-cn", document["rule-providers"])
+        self.assertIn("RULE-SET,geoip-cn,DIRECT", document["rules"])
+
     @unittest.skipIf(yaml is None, "PyYAML not installed")
     def test_rendered_yaml_round_trips(self):
         text = conv.render(convert_text(SAMPLE))

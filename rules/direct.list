@@ -6,6 +6,21 @@
 # Apple .apple TLD (e.g. tether.edge.apple, missing from ACL4SSR Apple.list)
 DOMAIN-SUFFIX,apple
 
-# Douyin / ByteDance e-commerce image CDNs (missing from ACL4SSR ChinaDomain.list)
+# Domestic mirrors, tools, and services not covered by geolocation-cn or hijacked by GFWList
+DOMAIN-SUFFIX,hf-mirror.com
+DOMAIN-SUFFIX,npmmirror.com
+DOMAIN-SUFFIX,ip138.com
+
+# Chinese mainland CDNs & apps missing from ACL4SSR ChinaDomain / geolocation-cn
 DOMAIN-SUFFIX,ecombdimg.com
 DOMAIN-SUFFIX,ecombdstatic.com
+DOMAIN-SUFFIX,volcengine.com
+DOMAIN-SUFFIX,volccdn.com
+DOMAIN-SUFFIX,bytefcdn.com
+DOMAIN-SUFFIX,feishucdn.com
+DOMAIN-SUFFIX,goofish.com
+DOMAIN-SUFFIX,xianyu.com
+DOMAIN-SUFFIX,bhycdn.com
+DOMAIN-SUFFIX,kurogames.com
+DOMAIN-SUFFIX,didistatic.com
+DOMAIN-SUFFIX,minimax.chat
