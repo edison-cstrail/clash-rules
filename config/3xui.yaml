@@ -268,42 +268,42 @@ rule-providers:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@dc4fd82479412561e06172e37f4fba48023fd18f/rules/reject.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/reject.list"
     path: "./ruleset/reject.yaml"
     interval: 86400
   direct:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@dc4fd82479412561e06172e37f4fba48023fd18f/rules/direct.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/direct.list"
     path: "./ruleset/direct.yaml"
     interval: 86400
   proxy:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@dc4fd82479412561e06172e37f4fba48023fd18f/rules/proxy.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/proxy.list"
     path: "./ruleset/proxy.yaml"
     interval: 86400
   lan:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@dc4fd82479412561e06172e37f4fba48023fd18f/rules/lan.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/lan.list"
     path: "./ruleset/lan.yaml"
     interval: 86400
   apple-ai:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@dc4fd82479412561e06172e37f4fba48023fd18f/rules/apple-ai.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/apple-ai.list"
     path: "./ruleset/apple-ai.yaml"
     interval: 86400
   ai-extra:
     type: "http"
     behavior: "classical"
     format: "text"
-    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@dc4fd82479412561e06172e37f4fba48023fd18f/rules/ai-extra.list"
+    url: "https://cdn.jsdelivr.net/gh/edison-cstrail/clash-rules@cf327289ef750f96c507ad0a9c96bf0dbcb5b52d/rules/ai-extra.list"
     path: "./ruleset/ai-extra.yaml"
     interval: 86400
   localareanetwork:
